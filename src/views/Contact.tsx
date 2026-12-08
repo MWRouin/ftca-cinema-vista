@@ -64,6 +64,8 @@ const EMPTY_FORM = {
   contactMethod: 'email' as ContactMethod,
   contact: '',
   message: '',
+  // Honeypot, see the hidden field below.
+  summary: '',
 };
 
 export default function Contact() {
@@ -85,6 +87,11 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Only bots fill the honeypot: drop the message without a word.
+    if (formData.summary) {
+      setFormData(EMPTY_FORM);
+      return;
+    }
     // No backend: hand the message over to the visitor's mail app.
     const { name, subject, contactMethod, contact, message } = formData;
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
@@ -257,6 +264,21 @@ export default function Contact() {
                           className="border-accent/30"
                         />
                       </div>
+                    </div>
+                    {/* Honeypot: off-screen (not display:none, which bots skip), out of
+                        the tab order and hidden from screen readers. People leave it
+                        empty; bots that fill every field give themselves away. */}
+                    <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                      <Label htmlFor="summary">{t('form.summaryLabel')}</Label>
+                      <Input
+                        id="summary"
+                        name="summary"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.summary}
+                        onChange={handleInputChange}
+                      />
                     </div>
                     <div>
                       <Label htmlFor="contact">{t('form.contactLabel')}</Label>

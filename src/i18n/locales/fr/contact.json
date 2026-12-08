@@ -8,6 +8,7 @@
     "namePlaceholder": "Votre nom complet",
     "subjectLabel": "Objet *",
     "subjectPlaceholder": "De quoi s’agit-il ?",
+    "summaryLabel": "Bref résumé de votre message (laissez vide)",
     "contactLabel": "Comment vous joindre ? *",
     "contactMethodLabel": "Moyen de contact",
     "contactMethods": {
