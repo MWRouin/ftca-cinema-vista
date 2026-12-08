@@ -13,11 +13,14 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
+import type { ComponentType, SVGProps } from 'react';
 import { SocialLinks } from '@/components/customUi/social-links';
+import { WhatsAppIcon } from '@/components/customUi/whatsapp-icon';
 import { ClubMap } from '@/components/customUi/club-map';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -31,7 +34,37 @@ import {
   CONTACT_PHONE_HREF,
 } from '@/lib/contact';
 
-const EMPTY_FORM = { name: '', subject: '', message: '' };
+// How the visitor wants to be answered. The value lands in `contact`.
+const CONTACT_METHODS = ['email', 'phone', 'whatsapp'] as const;
+type ContactMethod = (typeof CONTACT_METHODS)[number];
+
+const CONTACT_METHOD_ICONS: Record<ContactMethod, ComponentType<SVGProps<SVGSVGElement>>> = {
+  email: Mail,
+  phone: Phone,
+  whatsapp: WhatsAppIcon,
+};
+
+// A phone or WhatsApp number: digits with an optional leading +, spaces, dashes or brackets.
+const PHONE_PATTERN = String.raw`\+?[0-9\s\-\(\)]{8,20}`;
+
+// Options of the contact-method list. The check mark (the item's first span)
+// sits on the right, so the icons line up at the left edge. Radix focuses the
+// selected item when the list opens, so it is tinted only on keyboard focus
+// (focus-visible) or hover, not merely for being selected. Radix also focuses
+// the item under the pointer, hence `!` on hover to beat `focus:`.
+const CONTACT_METHOD_ITEM_CLASS =
+  'gap-2 pl-2 pr-8 [&>span:first-child]:left-auto [&>span:first-child]:right-2 ' +
+  'focus:bg-transparent focus:text-popover-foreground ' +
+  'focus-visible:bg-accent focus-visible:text-accent-foreground ' +
+  'hover:!bg-accent hover:!text-accent-foreground';
+
+const EMPTY_FORM = {
+  name: '',
+  subject: '',
+  contactMethod: 'email' as ContactMethod,
+  contact: '',
+  message: '',
+};
 
 export default function Contact() {
   const { t } = useTranslation('contact');
@@ -45,13 +78,18 @@ export default function Contact() {
     });
   };
 
+  const methodIcon = (method: ContactMethod) => {
+    const Icon = CONTACT_METHOD_ICONS[method];
+    return <Icon aria-hidden className="h-4 w-4 shrink-0 text-brand" />;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // No backend: hand the message over to the visitor's mail app.
-    const { name, subject, message } = formData;
+    const { name, subject, contactMethod, contact, message } = formData;
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
       subject
-    )}&body=${encodeURIComponent(`${message}\n\nName: ${name}`)}`;
+    )}&body=${encodeURIComponent(`${message}\n\nName: ${name}\nReply by ${contactMethod}: ${contact}`)}`;
     setFormData(EMPTY_FORM);
   };
 
@@ -216,6 +254,55 @@ export default function Contact() {
                           value={formData.subject}
                           onChange={handleInputChange}
                           placeholder={t('form.subjectPlaceholder')}
+                          className="border-accent/30"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <Label htmlFor="contact">{t('form.contactLabel')}</Label>
+                      <div className="flex gap-2">
+                        <Select
+                          value={formData.contactMethod}
+                          onValueChange={(value) =>
+                            // The value's format depends on the method, so start it afresh.
+                            setFormData({ ...formData, contactMethod: value as ContactMethod, contact: '' })
+                          }
+                        >
+                          <SelectTrigger
+                            aria-label={t('form.contactMethodLabel')}
+                            className="w-40 shrink-0 border-accent/30"
+                          >
+                            {/* The value is given explicitly so the prerendered HTML shows
+                                it: Radix otherwise fills the trigger only after hydration.
+                                `!flex` beats the trigger's line-clamp on its child spans. */}
+                            <span className="!flex items-center gap-2">
+                              {methodIcon(formData.contactMethod)}
+                              <SelectValue>{t(`form.contactMethods.${formData.contactMethod}`)}</SelectValue>
+                            </span>
+                          </SelectTrigger>
+                          <SelectContent>
+                            {CONTACT_METHODS.map((method) => (
+                              <SelectItem
+                                key={method}
+                                value={method}
+                                className={CONTACT_METHOD_ITEM_CLASS}
+                                icon={methodIcon(method)}
+                              >
+                                {t(`form.contactMethods.${method}`)}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <Input
+                          id="contact"
+                          name="contact"
+                          required
+                          {...(formData.contactMethod === 'email'
+                            ? { type: 'email', autoComplete: 'email' }
+                            : { type: 'tel', inputMode: 'tel' as const, autoComplete: 'tel', pattern: PHONE_PATTERN })}
+                          value={formData.contact}
+                          onChange={handleInputChange}
+                          placeholder={t(`form.contactPlaceholders.${formData.contactMethod}`)}
                           className="border-accent/30"
                         />
                       </div>

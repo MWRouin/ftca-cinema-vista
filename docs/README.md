@@ -12,6 +12,7 @@ Each plan starts with a status line: `Status: draft | active | done | dropped`, 
 |---|---|
 | [84-migrate-to-nextjs](plans/84-migrate-to-nextjs.md) | done and deployed |
 | [members-login](plans/members-login.md) | draft |
+| [100-contact-messages](plans/100-contact-messages.md) | active |
 
 ## Research
 

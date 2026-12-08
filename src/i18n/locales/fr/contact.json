@@ -8,6 +8,18 @@
     "namePlaceholder": "Votre nom complet",
     "subjectLabel": "Objet *",
     "subjectPlaceholder": "De quoi s’agit-il ?",
+    "contactLabel": "Comment vous joindre ? *",
+    "contactMethodLabel": "Moyen de contact",
+    "contactMethods": {
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "whatsapp": "WhatsApp"
+    },
+    "contactPlaceholders": {
+      "email": "vous@exemple.com",
+      "phone": "+216 12 345 678",
+      "whatsapp": "+216 12 345 678"
+    },
     "messageLabel": "Message *",
     "messagePlaceholder": "Dites-nous en plus…",
     "submit": "Envoyer le message"
