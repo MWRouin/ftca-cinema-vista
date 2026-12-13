@@ -32,7 +32,8 @@ export function loadConfig() {
       perIp: integer('RATE_LIMIT_IP_COUNT', 20),
       windowMs: integer('RATE_LIMIT_WINDOW_SECONDS', 600) * 1000,
     },
-    maxBodyBytes: integer('MAX_BODY_BYTES', 16 * 1024),
+    /** Room for every message the form allows (about 7,000 characters), even at 4 bytes each. */
+    maxBodyBytes: integer('MAX_BODY_BYTES', 32 * 1024),
   };
 }
 

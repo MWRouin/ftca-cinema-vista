@@ -1,6 +1,6 @@
 # Plan: Store contact form messages
 
-Status: active · Issue: #100 · Branch: `100-store-contact-form-messages-in-the-database-instead-of-opening-the-visitors-mail-app`
+Status: done · Issue: #100 · Branch: `100-store-contact-form-messages-in-the-database-instead-of-opening-the-visitors-mail-app`
 
 ## Context
 
@@ -15,10 +15,13 @@ The contact form opens the visitor's mail app (`mailto:`), so visitors without o
 - **Reply contacts:** a message carries one to five contacts (`{ method, value }`); a method may repeat (two phones, two emails). They stay in the same table (a `jsonb` column), so there is still a single table.
 - **Honeypot:** a field named `summary`, labelled "Brief summary of your message", hidden from people. Filled means spam: dropped, but answered as a success.
 - **Docker-ready:** settings from environment variables, logs to stdout, no local state.
+- **Rate limit:** per browser (IP and User-Agent, 5 per 10 minutes) under a per-IP ceiling (20), so people sharing a network aren't blocked together; IPv6 counts by `/64`.
+- **API address:** `NEXT_PUBLIC_API_URL` in `.env.production` and `.env.development` (committed, not secret), inlined at build time.
+- **Fallback:** when sending fails (network, timeout, service or database down, rate limit, refusal), the form keeps the text and offers to retry, to open the mail app with the message filled in, or to copy it, next to the club's address. It never opens the mail app on its own.
 
 ## Milestones
 
 1. **Reply contacts on the form.** Done: method selector with icons, per-method checks, up to five contacts.
 2. **Service.** Done: shared rules, `POST /messages`, `GET /health`, CORS, honeypot, rate limit, body size cap, Dockerfile.
 3. **Database and migrations.** Done: `contact_messages` and the startup migration step.
-4. **Form wiring:** post to the service with sending, success and error states in both locales, email fallback on failure.
+4. **Form wiring.** Done: posts to the service with sending, sent and failed states in both locales, and the fallback above. The API is deployed and a production message was stored; the form goes live with the next site deploy.

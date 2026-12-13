@@ -39,7 +39,11 @@ export function createApp(config: Config, { db, sql }: Database) {
 
   // Before the routes, so preflights are answered and every response below,
   // refusals included, carries the CORS headers the browser needs to read it.
-  app.use('/messages', cors({ origin: config.corsOrigins, allowMethods: ['POST'], maxAge: 86400 }));
+  // Retry-After is exposed so the form can say when to try again after a 429.
+  app.use(
+    '/messages',
+    cors({ origin: config.corsOrigins, allowMethods: ['POST'], exposeHeaders: ['Retry-After'], maxAge: 86400 }),
+  );
 
   app.post(
     '/messages',

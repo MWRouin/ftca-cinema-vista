@@ -14,6 +14,7 @@ Next.js App Router with static export (`output: 'export'`), React 19, TypeScript
 - `node tools/resize-images.mjs` (dry run) / `--write`: shrink oversized images in `public/` in place (posters 1000×1500, portraits 800×800, other photos 2000px), keeping the originals in `archive/originals/`. Run it after adding images.
 - `node tools/parity.mjs snapshot <dir> <out.json>` / `diff <a> <b>`: compare a build's pages and head data with `docs/research/parity-baseline.json`
 - `server/` (npm workspace): `npm run dev -w server` (needs `server/.env`), `npm run typecheck -w server`, `npm run db:generate -w server -- <name>` after changing its tables. See [server/AGENTS.md](server/AGENTS.md).
+- The contact form posts to `NEXT_PUBLIC_API_URL`, inlined at build time: `.env.production` for builds, `.env.development` for `npm run dev` (the API from `npm run dev -w server` on port 8000; without it the form shows its "couldn't send" fallback). A build without the variable opens the visitor's mail app instead.
 - No test suite. Verify with `npx tsc --noEmit` and `npm run build`, then check the HTML in `out/`.
 - Deploy: pushes to `Production` build and publish `out/` to GitHub Pages (`.github/workflows/deploy.yml`). `Production` only takes pull requests from `main` (`.github/workflows/production-guard.yml`, a required check).
 - Versioning: each PR merged into `main` is tagged `vX.Y.Z` (`.github/workflows/version.yml`). GitHub Releases are written per deploy, not per version: `deploy.yml` releases the newest version in `Production`, with notes covering everything since the previous Release. The patch number goes up on every merge, the minor number on PRs labelled `minor` (a change visitors can see: a new page, feature or language). The major number changes only when someone pushes a `vX.0.0` tag by hand.
@@ -73,3 +74,13 @@ Agents working here keep the docs current as part of the work:
 
 - [docs/README.md](docs/README.md): index of plans and sprint logs, and how to write them.
 - Plans go in `docs/plans/`, sprint logs in `docs/sprints/`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

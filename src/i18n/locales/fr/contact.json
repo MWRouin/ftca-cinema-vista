@@ -8,7 +8,7 @@
     "namePlaceholder": "Votre nom complet",
     "subjectLabel": "Objet *",
     "subjectPlaceholder": "De quoi s’agit-il ?",
-    "summaryLabel": "Bref résumé de votre message (laissez vide)",
+    "summaryLabel": "Bref résumé de votre message",
     "contactLabel": "Comment vous joindre ? *",
     "contactMethodLabel": "Moyen de contact",
     "contactMethods": {
@@ -21,9 +21,29 @@
       "phone": "+216 12 345 678",
       "whatsapp": "+216 12 345 678"
     },
+    "addContact": "Ajouter un autre contact",
+    "removeContact": "Retirer ce contact",
     "messageLabel": "Message *",
     "messagePlaceholder": "Dites-nous en plus…",
-    "submit": "Envoyer le message"
+    "submit": "Envoyer le message",
+    "sending": "Envoi…",
+    "sent": {
+      "title": "Message envoyé",
+      "text": "Merci ! Nous vous répondrons bientôt.",
+      "another": "Envoyer un autre message"
+    },
+    "failed": {
+      "unavailable": "Nous n’avons pas pu envoyer votre message pour le moment.",
+      "rateLimited_one": "Trop de messages depuis votre connexion. Réessayez dans environ {{count}} minute.",
+      "rateLimited_other": "Trop de messages depuis votre connexion. Réessayez dans environ {{count}} minutes.",
+      "invalid": "Certaines informations n’ont pas été acceptées. Vérifiez les champs.",
+      "alternatives": "Vous pouvez réessayer, ou nous l’envoyer vous-même :",
+      "retry": "Réessayer",
+      "email": "Envoyer par e-mail",
+      "copy": "Copier le message",
+      "copied": "Copié",
+      "subject": "Objet"
+    }
   },
   "details": {
     "title": "Entrer en contact",
