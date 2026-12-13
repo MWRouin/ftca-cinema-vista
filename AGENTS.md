@@ -1,6 +1,6 @@
 # FTCA Cinema Vista
 
-Website of the Hammam-Lif Amateur Filmmakers Club (FTCA): films, events, blog, members, palmarès. Static site, no backend; all content lives in the repo. Public domain: `cineamateur-hlif.com`.
+Website of the Hammam-Lif Amateur Filmmakers Club (FTCA): films, events, blog, members, palmarès. Static site; all content lives in the repo. The one backend is `server/`, a small API that stores contact form messages. Public domain: `cineamateur-hlif.com`.
 
 ## Current state
 
@@ -13,6 +13,7 @@ Next.js App Router with static export (`output: 'export'`), React 19, TypeScript
 - `npm run lint`: ESLint (clean; keep it that way)
 - `node tools/resize-images.mjs` (dry run) / `--write`: shrink oversized images in `public/` in place (posters 1000×1500, portraits 800×800, other photos 2000px), keeping the originals in `archive/originals/`. Run it after adding images.
 - `node tools/parity.mjs snapshot <dir> <out.json>` / `diff <a> <b>`: compare a build's pages and head data with `docs/research/parity-baseline.json`
+- `server/` (npm workspace): `npm run dev -w server` (needs `server/.env`), `npm run typecheck -w server`, `npm run db:generate -w server -- <name>` after changing its tables. See [server/AGENTS.md](server/AGENTS.md).
 - No test suite. Verify with `npx tsc --noEmit` and `npm run build`, then check the HTML in `out/`.
 - Deploy: pushes to `Production` build and publish `out/` to GitHub Pages (`.github/workflows/deploy.yml`). `Production` only takes pull requests from `main` (`.github/workflows/production-guard.yml`, a required check).
 - Versioning: each PR merged into `main` is tagged `vX.Y.Z` (`.github/workflows/version.yml`). GitHub Releases are written per deploy, not per version: `deploy.yml` releases the newest version in `Production`, with notes covering everything since the previous Release. The patch number goes up on every merge, the minor number on PRs labelled `minor` (a change visitors can see: a new page, feature or language). The major number changes only when someone pushes a `vX.0.0` tag by hand.
@@ -56,6 +57,7 @@ Each module gets its own `AGENTS.md` (read when you work in that folder), plus a
 | `src/components/ui/` | shadcn primitives | [done](src/components/ui/AGENTS.md) |
 | `src/app/` | Next.js routes, layouts, 404 and root redirect | [done](src/app/AGENTS.md) |
 | `src/views/` | Page UI components (client) used by the routes | [done](src/views/AGENTS.md) |
+| `server/` | Contact messages API (Hono, Drizzle, Postgres), outside the site build | [done](server/AGENTS.md) |
 
 ## Documentation workflow
 
