@@ -30,5 +30,7 @@ jobs:
         run: npm run lint
       - name: Type-check
         run: npx tsc --noEmit
+      - name: Type-check the contact API
+        run: npm run typecheck --workspace server
       - name: Build
         run: npm run build

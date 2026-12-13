@@ -1,0 +1,26 @@
+{
+  "name": "@ftca/server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/server.mjs",
+    "start": "node --env-file=.env dist/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate --name"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.24",
+    "hono-rate-limiter": "^0.5.4",
+    "postgres": "^3.4.11",
+    "zod": "^4.6.7"
+  }
+}
