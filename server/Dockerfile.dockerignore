@@ -1,0 +1,10 @@
+# Build context is the repo root: send only what the server build needs.
+*
+!package.json
+!package-lock.json
+!src/lib/contact-message.ts
+!src/i18n/config.ts
+!server/
+server/node_modules
+server/dist
+server/.env

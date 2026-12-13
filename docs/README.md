@@ -12,6 +12,7 @@ Each plan starts with a status line: `Status: draft | active | done | dropped`, 
 |---|---|
 | [84-migrate-to-nextjs](plans/84-migrate-to-nextjs.md) | done and deployed |
 | [members-login](plans/members-login.md) | draft |
+| [100-contact-messages](plans/100-contact-messages.md) | done |
 
 ## Research
 
@@ -62,6 +63,7 @@ Template:
 | [2026-11-social-hover-and-hiding-navbar](sprints/2026-11-social-hover-and-hiding-navbar.md) | Brand-colour hovers on social icons, Contact page rework, membership closed behind a popup, screen-tall hero capped at 1080px, hideable navbar that returns on scroll up |
 | [2026-11-mobile-drawer-and-nav-refactor](sprints/2026-11-mobile-drawer-and-nav-refactor.md) | Mobile menu as a right drawer with the settings and swipe to close, navbar hidden by default with the choice saved, loading bar never runs backwards, navbar code split into hooks and a drawer component, unused media moved to `archive/public/`, translations sent per page and locale, font preloads once, images visible before hydration and resized (site 141 → 44 MB) |
 | [2026-11-versioning-and-release-flow](sprints/2026-11-versioning-and-release-flow.md) | Automatic `vX.Y.Z` tag on each merge into `main` (`minor` label, major by hand), Production only takes PRs from `main`, CI on PRs only, a GitHub Release per deploy |
+| [2026-12-contact-messages](sprints/2026-12-contact-messages.md) | Contact form messages stored in Postgres through a new TypeScript API (`server/`): reply contacts, honeypot, rate limit, auto-created database and migrations, distroless image behind a Cloudflare Tunnel, form with sending, sent and fallback states |
 
 ## Module `AGENTS.md` files
 

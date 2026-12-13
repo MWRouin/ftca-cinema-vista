@@ -8,9 +8,42 @@
     "namePlaceholder": "Your full name",
     "subjectLabel": "Subject *",
     "subjectPlaceholder": "What is this about?",
+    "summaryLabel": "Brief summary of your message",
+    "contactLabel": "How can we reach you? *",
+    "contactMethodLabel": "Contact method",
+    "contactMethods": {
+      "email": "Email",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp"
+    },
+    "contactPlaceholders": {
+      "email": "you@example.com",
+      "phone": "+216 12 345 678",
+      "whatsapp": "+216 12 345 678"
+    },
+    "addContact": "Add another contact",
+    "removeContact": "Remove this contact",
     "messageLabel": "Message *",
     "messagePlaceholder": "Tell us more…",
-    "submit": "Send Message"
+    "submit": "Send Message",
+    "sending": "Sending…",
+    "sent": {
+      "title": "Message sent",
+      "text": "Thank you! We’ll get back to you soon.",
+      "another": "Send another message"
+    },
+    "failed": {
+      "unavailable": "We couldn’t send your message right now.",
+      "rateLimited_one": "Too many messages from your connection. Try again in about {{count}} minute.",
+      "rateLimited_other": "Too many messages from your connection. Try again in about {{count}} minutes.",
+      "invalid": "Some details couldn’t be accepted. Please check the fields.",
+      "alternatives": "You can try again, or send it to us yourself:",
+      "retry": "Try again",
+      "email": "Send by email",
+      "copy": "Copy message",
+      "copied": "Copied",
+      "subject": "Subject"
+    }
   },
   "details": {
     "title": "Get in Touch",
